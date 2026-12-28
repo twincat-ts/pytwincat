@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.TcPOU text eol=crlf
+*.TcDUT text eol=crlf
+*.TcGVL text eol=crlf
+*.TcIO text eol=crlf

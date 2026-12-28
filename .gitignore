@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info/
+.venv/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+logs/
+.claude/settings.local.json
+# Generated per machine from the registered type libraries; see src/pytc/interop/__init__.py.
+src/pytc/interop/gen/

@@ -1,0 +1,32 @@
+{
+  "python.testing.pytestArgs": ["tests"],
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestEnabled": true,
+  "python.languageServer": "None",
+  "basedpyright.analysis.typeCheckingMode": "basic",
+  "files.exclude": {
+    ".ruff_cache": true,
+    ".pytest_cache": true,
+    ".claude": true,
+    ".githooks": true,
+    ".github": true,
+    ".python-version": true,
+    ".gitignore": true,
+    ".gitattributes": true,
+    "uv.lock": true
+  },
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.ruff": "always",
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports": "never"
+    }
+  },
+  "[st]": {
+    "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false
+}
+}

@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Build a solution",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/examples/build_solution.py",
+      "args": "${command:pickArgs}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },   
+    {
+      "name": "Inspect the open configuration",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/examples/inspect_configuration.py",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Current File",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Pytest",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Pytest (XAE)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests", "-m", "xae"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+[project]
+name = "pytwincat"
+version = "0.1.0"
+description = "Community Python toolkit for automating TwinCAT through its COM interfaces. Not affiliated with or endorsed by Beckhoff Automation."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+keywords = ["twincat", "beckhoff", "plc", "automation-interface", "structured-text", "ads"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Manufacturing",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = [
+    "comtypes>=1.4.17",
+    "loguru>=0.7.3",
+    "loguru-logging-intercept>=0.1.7",
+    "pyads>=3.6.0",
+    "rich>=15.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/twincat-ts/pytwincat"
+Documentation = "https://github.com/twincat-ts/pytwincat/tree/main/docs"
+Issues = "https://github.com/twincat-ts/pytwincat/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pytc"]
+
+# The .pth must sort after _editable_impl_pytwincat.pth, which puts src on sys.path for editable installs.
+[tool.hatch.build.targets.wheel.force-include]
+"src/_pytc_comtypes_gen.py" = "_pytc_comtypes_gen.py"
+"src/pytc_comtypes_gen.pth" = "pytc_comtypes_gen.pth"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "basedpyright"]
+
+[tool.ruff]
+src = ["src"]
+extend-exclude = ["src/pytc/interop/gen", "typings"]
+line-length = 200
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.isort]
+lines-between-types = 0
+lines-after-imports = 2
+combine-as-imports = true
+# Python before 3.14 evaluates annotations at once, and several name classes that are imported only for type checkers.
+required-imports = ["from __future__ import annotations"]
+
+[tool.basedpyright]
+typeCheckingMode = "basic"
+pythonVersion = "3.12"
+include = ["src", "scripts", "examples", "tests"]
+exclude = ["src/pytc/interop/gen", "typings"]
+reportMissingModuleSource = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["xae: launches its own TcXaeShell and builds a scratch TwinCAT project (run with -m xae)"]
+addopts = "-m 'not xae'"

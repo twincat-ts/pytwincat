@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Enable once per clone: git config core.hooksPath .githooks
+set -euo pipefail
+
+uv run --no-sync basedpyright
+uv run --no-sync ruff check
+uv run --no-sync ruff format --check
