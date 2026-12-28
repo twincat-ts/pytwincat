@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/pytwincat/
+    permissions:
+      contents: read
+      # PyPI checks this token instead of a password: https://docs.pypi.org/trusted-publishers/
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Check that the tag names the package's version
+        run: test "$GITHUB_REF_NAME" = "v$(uv version --short)"
+
+      - run: uv build
+
+      - run: uv publish --trusted-publishing always
