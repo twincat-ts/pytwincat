@@ -30,13 +30,10 @@ with Xae(use_existing=False) as xae:  # a hidden TcXaeShell of its own
 
 ## Install
 
-> [!NOTE]
-> pytwincat isn't on PyPI yet.
-
 You need Windows with TwinCAT 3.1 Build 4026 XAE (TcXaeShell 17), and Python 3.12 or later.
 
 ```sh
-pip install git+https://github.com/twincat-ts/pytwincat.git
+pip install pytwincat
 ```
 
 The package is called `pytwincat`, and you import it as `pytc`. The first `import pytc` generates wrappers for the TwinCAT version on your computer, and does so again after a TwinCAT update.
