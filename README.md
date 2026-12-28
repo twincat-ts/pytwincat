@@ -39,7 +39,7 @@ You need Windows with TwinCAT 3.1 Build 4026 XAE (TcXaeShell 17), and Python 3.1
 pip install git+https://github.com/twincat-ts/pytwincat.git
 ```
 
-The package is called `pytwincat`, and you import it as `pytc`. The first `import pytc` takes a few seconds, because it generates wrappers for the TwinCAT version on your computer. It does so again after a TwinCAT update.
+The package is called `pytwincat`, and you import it as `pytc`. The first `import pytc` generates wrappers for the TwinCAT version on your computer, and does so again after a TwinCAT update.
 
 ## Try the examples
 
